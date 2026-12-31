@@ -15,15 +15,15 @@ For peak phasors in vacuum, the time-averaged optical chirality density is
 
 $$
 C=-\frac{\varepsilon_0\omega}{2}
-\,\mathrm{Im}\left(\mathbf{E}^{*}\cdot\mathbf{B}\right),
+\,\mathrm{Im}\left(\mathbf{E}^{\ast}\cdot\mathbf{B}\right),
 \qquad \omega=2\pi f=\frac{2\pi c}{\lambda_0}.
 $$
 
 The star denotes complex conjugation. The calculation includes all three Cartesian components.
 
 $$
-\mathbf{E}^{*}\cdot\mathbf{B}
-= E_x^{*}B_x + E_y^{*}B_y + E_z^{*}B_z
+\mathbf{E}^{\ast}\cdot\mathbf{B}
+= E_x^{\ast}B_x + E_y^{\ast}B_y + E_z^{\ast}B_z
 $$
 
 Supply $\mathbf{E}$ in V/m and $\mathbf{B}$ in tesla. The toolkit takes the vacuum wavelength $\lambda_0$ in nm and returns $C$ in $\mathrm{J/m^4}$.
@@ -97,7 +97,7 @@ $$
 | +x | −1 |
 | −y | −1 |
 
-When the waves have opposite helicities, their paired cross terms cancel in the imaginary part of $\mathbf{E}^{*}\cdot\mathbf{B}$. Taking one constituent wave as the reference gives
+When the waves have opposite helicities, their paired cross terms cancel in the imaginary part of $\mathbf{E}^{\ast}\cdot\mathbf{B}$. Taking one constituent wave as the reference gives
 
 $$
 \begin{aligned}
