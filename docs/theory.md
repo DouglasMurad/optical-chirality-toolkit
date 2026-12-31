@@ -4,27 +4,70 @@
 
 ## Time convention
 
-For peak phasors with physical field Re[E exp(−iωt)] in vacuum, the time averaged optical chirality density is
+The default convention represents the physical electric field as
 
-**C = −ε₀ π f Im(E* · B)**, with f = c / λ₀.
+$$
+\mathbf{E}_{\mathrm{phys}}(\mathbf{r},t)
+= \operatorname{Re}\!\left[\mathbf{E}(\mathbf{r})\,e^{-i\omega t}\right].
+$$
 
-Conjugate each Cartesian component of E before taking the dot product. E is in V/m, B in T and f in Hz. C has units J/m⁴. The API accepts the vacuum wavelength in nm and converts it internally. The map on the right plots the sum of squared component magnitudes. Power flux requires additional information.
+For peak phasors in vacuum, the time averaged optical chirality density is
 
-For exp(+iωt), use the positive coefficient. Switching representations for the same field conjugates both phasors and reverses the sign of the imaginary part. The physical C then stays the same. Changing only the flag reverses the result. Check a known plane wave before assigning polarisation labels, which depend on viewing direction.
+$$
+C=-\frac{\varepsilon_0\omega}{2}
+\,\operatorname{Im}\!\left(\mathbf{E}^{*}\cdot\mathbf{B}\right),
+\qquad \omega=2\pi f=\frac{2\pi c}{\lambda_0}.
+$$
 
-This implementation uses ε₀. Dispersive or absorbing media can require a different definition. A reference table only changes the normalisation.
+The star denotes complex conjugation. The calculation includes all three Cartesian components.
+
+$$
+\mathbf{E}^{*}\cdot\mathbf{B}
+= E_x^{*}B_x + E_y^{*}B_y + E_z^{*}B_z
+$$
+
+Supply $\mathbf{E}$ in V/m and $\mathbf{B}$ in tesla. The API converts the vacuum wavelength from nm to metres. The resulting $C$ has units of $\mathrm{J/m^4}$. The right panel shows the squared electric field.
+
+$$
+\lvert\mathbf{E}\rvert^2
+= \lvert E_x\rvert^2 + \lvert E_y\rvert^2 + \lvert E_z\rvert^2
+$$
+
+For $e^{+i\omega t}$, use the positive coefficient. Switching representations conjugates both phasors and reverses the sign of the imaginary part. The physical $C$ stays the same. Changing only the flag reverses the result. Check a known plane wave before assigning polarisation labels, which depend on viewing direction.
+
+The vacuum expression uses $\varepsilon_0$. Dispersive or absorbing media can require a different definition. A reference table only changes the normalisation.
 
 ## Plane wave reference
 
-Take a wave propagating along +z with E = E₀(1, ih, 0)/√2 and h = ±1 in the negative time convention. B = ẑ × E / c = −ih E / c. Substitution gives
+Consider propagation along $+z$ with $h=\pm1$ in the negative time convention.
 
-**C = h ε₀ π E₀² / λ₀**.
+$$
+\mathbf{E}=\frac{E_0}{\sqrt{2}}\left(\hat{\mathbf{x}}+ih\,\hat{\mathbf{y}}\right),
+\qquad
+\mathbf{B}=\frac{\hat{\mathbf{z}}\times\mathbf{E}}{c}
+=-\frac{ih}{c}\mathbf{E}.
+$$
 
-The denominator is the magnitude of this expression. E₀ is the norm of the complex peak vector. Using a single transverse component instead would halve the denominator for circular polarisation. For E₀ = 1 V/m at 600 nm the magnitude is about 4.636 × 10⁻⁵ J/m⁴. Ratios above one are possible because the reference amplitude is fixed.
+Substitution gives the signed plane wave density and the reference magnitude.
+
+$$
+C_{\mathrm{pw}}=h\,\frac{\pi\varepsilon_0 E_0^2}{\lambda_0},
+\qquad
+\lvert C_{\mathrm{ref}}\rvert=\frac{\pi\varepsilon_0 E_0^2}{\lambda_0}.
+$$
+
+$E_0$ is the norm of the complex peak vector. Using a single transverse component would halve the denominator for circular polarisation. At $E_0=1\,\mathrm{V/m}$ and $\lambda_0=600\,\mathrm{nm}$, the magnitude is approximately $4.636\times10^{-5}\,\mathrm{J/m^4}$. Ratios above one are possible because the reference amplitude is fixed.
 
 ## Four wave benchmark
 
-Each wave has unit vector amplitude in V/m. For unit propagation direction n, its polarisation vector is (ẑ + ih n × ẑ)/√2. Multiply by exp(ik n · r), where k = 2π/λ₀. Compute B for each wave before summing the fields.
+Each wave has a peak vector magnitude of 1 V/m. For propagation along a unit vector $\hat{\mathbf{n}}$ in the XY plane, the polarisation and wave number are
+
+$$
+\mathbf{p}_h=\frac{\hat{\mathbf{z}}+ih\,(\hat{\mathbf{n}}\times\hat{\mathbf{z}})}{\sqrt{2}},
+\qquad k=\frac{2\pi}{\lambda_0}.
+$$
+
+Multiply the polarisation by $E_0 e^{ik\hat{\mathbf{n}}\cdot\mathbf{r}}$. Compute $\mathbf{B}$ for each wave before summing the fields.
 
 | Direction | h |
 | --- | ---: |
@@ -33,11 +76,17 @@ Each wave has unit vector amplitude in V/m. For unit propagation direction n, it
 | +x | −1 |
 | −y | −1 |
 
-The opposite helicity cross terms contribute no imaginary part to E* · B. The two same helicity pairs give the following result when normalised to one constituent wave.
+Cross terms between opposite helicities contribute no imaginary part to $\mathbf{E}^{*}\cdot\mathbf{B}$. Normalising to one constituent wave gives
 
-**C / |Cref| = cos(k(x − y)) − cos(k(x + y)) = 2 sin(kx) sin(ky)**
+$$
+\begin{aligned}
+\frac{C(x,y)}{\lvert C_{\mathrm{ref}}\rvert}
+&= \cos\!\left[k(x-y)\right]-\cos\!\left[k(x+y)\right] \\
+&= 2\sin(kx)\sin(ky).
+\end{aligned}
+$$
 
-Use the same length unit for x, y and λ₀. The map spans two wavelengths per axis. Its spatial mean vanishes by symmetry even though the local extrema are ±2.
+Use the same length unit for $x$, $y$ and $\lambda_0$. The map spans two wavelengths per axis. Its spatial mean vanishes by symmetry even though the local extrema are $\pm 2$.
 
 ## Reference spectrum
 
@@ -52,11 +101,18 @@ Save this illustrative signed spectrum as `reference.csv` without a header. Colu
 python chirality.py --demo --table reference.csv --wavelength-nm 600 --out calibrated
 ```
 
-At 600 nm the denominator is 4.6 × 10⁻⁵ J/m⁴. The code linearly interpolates the signed values and then takes the absolute value. It rejects extrapolation, a zero denominator and nonincreasing wavelengths. Inspect small denominators near sign changes because they can amplify noise.
+At 600 nm the denominator is $4.6\times10^{-5}\,\mathrm{J/m^4}$. The code linearly interpolates the signed values and then takes the absolute value. It rejects extrapolation, a zero denominator and nonincreasing wavelengths. Inspect small denominators near sign changes because they can amplify noise.
 
 ## Volume averages
 
-For cell values Cᵢ and positive physical volumes Vᵢ, use Σ(Cᵢ Vᵢ) / ΣVᵢ. The input arrays must have matching shapes.
+For cell values $C_i$ and positive cell volumes $V_i$, the volume average is
+
+$$
+\langle C\rangle_V = \frac{\displaystyle\sum_{i=1}^{N} C_i V_i}
+{\displaystyle\sum_{i=1}^{N} V_i}.
+$$
+
+The input arrays must have matching shapes.
 
 ```python
 from chirality import volume_average
@@ -68,4 +124,4 @@ Use appropriate integration weights for finite element samples. An XY slice alon
 
 ## Further reading
 
-[Chiral Light Design and Detection Inspired by Optical Antenna Theory](https://pubs.acs.org/nalefd/article/18/8/4633/1261417/Chiral-Light-Design-and-Detection-Inspired-by), Nano Letters (2018). The vacuum form above uses D = ε₀ E.
+[Chiral Light Design and Detection Inspired by Optical Antenna Theory](https://pubs.acs.org/nalefd/article/18/8/4633/1261417/Chiral-Light-Design-and-Detection-Inspired-by), Nano Letters (2018). The vacuum form above uses $\mathbf{D}=\varepsilon_0\mathbf{E}$.

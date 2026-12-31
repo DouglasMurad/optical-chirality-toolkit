@@ -4,9 +4,22 @@ Where does a strong electric field coincide with high optical chirality? This Py
 
 ![Four interfering plane waves. Alternating red and blue regions show signed chirality. The brightest spot in the electric field map lies at a chirality zero.](docs/maps.png)
 
-**At the centre of this example, |E|² reaches 10 V²/m² while C is zero.** Move 0.15 µm along each axis to find a positive chirality maximum. Reflect that point across either axis and the sign reverses.
+At the centre, $\lvert\mathbf{E}\rvert^2$ reaches $10\,\mathrm{V^2/m^2}$ while $C=0$. Move 0.15 µm along each positive axis to find a chirality maximum. Reflect that point across either axis and the sign reverses.
 
 The example uses four analytical plane waves in vacuum at 600 nm. You can reproduce it without COMSOL.
+
+## Optical chirality
+
+For peak phasors in vacuum with time dependence $e^{-i\omega t}$, the time averaged chirality density is
+
+$$
+C = -\frac{\varepsilon_0\omega}{2}
+\,\operatorname{Im}\!\left(\mathbf{E}^{*}\cdot\mathbf{B}\right).
+$$
+
+The left panel shows $C/\lvert C_{\mathrm{ref}}\rvert$. The reference is a single circularly polarised plane wave. Dividing by its magnitude preserves the sign of the local chirality.
+
+[See the derivation and sign conventions](docs/theory.md)
 
 ## Run the example
 
@@ -24,7 +37,7 @@ Each run needs a new output directory. The demo writes 25,921 samples on a 161 �
 
 | File | Contents |
 | --- | --- |
-| `results/maps.png` | Signed C / \|Cref\| and squared field with separate colour scales |
+| `results/maps.png` | Normalised chirality and squared field with separate colour scales |
 | `results/fields.csv` | Coordinates in µm, C in J/m⁴, signed normalised C and squared field in V²/m² |
 | `results/phasors.csv` | Reusable example input with real and imaginary components, generated in demo mode |
 
@@ -44,7 +57,7 @@ x_um,y_um,Ex_re,Ex_im,Ey_re,Ey_im,Ez_re,Ez_im,Bx_re,Bx_im,By_re,By_im,Bz_re,Bz_i
 
 * Supply peak phasors for E in V/m and B in tesla at the same points. Magnitudes alone lose the relative phase. If your solver gives H, convert it using the appropriate constitutive relation.
 * Provide every coordinate pair once on a rectangular grid with at least two distinct values per axis. Rows can be in any order. Both coordinates are in µm.
-* Set the vacuum wavelength in nm. Choose `--time minus` for exp(−iωt) or `--time plus` for exp(+iωt). Check the convention in the export before interpreting the sign.
+* Set the vacuum wavelength in nm. Choose `--time minus` for $e^{-i\omega t}$ or `--time plus` for $e^{+i\omega t}$. Check the convention in the export before interpreting the sign.
 * Set `--amplitude` to the peak vector magnitude of a reference circular plane wave in V/m. Alternatively, use `--table` with a [reference spectrum](docs/theory.md).
 
 The tool reads CSV exports. It does not open MPH files or run a solver. Its vacuum expression needs separate physical justification inside materials.
