@@ -1,0 +1,102 @@
+% Run pdflatex equations.tex to typeset one equation group per page.
+% The first argument identifies the corresponding SVG in docs/equations.
+\documentclass{article}
+\usepackage{amsmath}
+\pagestyle{empty}
+\newcommand{\formula}[2]{%
+  \setbox0=\hbox{\kern1pt$\displaystyle #2$\kern1pt}%
+  \pdfpagewidth=\wd0
+  \pdfpageheight=\dimexpr\ht0+\dp0+5pt\relax
+  \pdfhorigin=0pt
+  \pdfvorigin=2.5pt
+  \shipout\box0}
+\begin{document}
+
+\formula{chirality}{%
+C = -\frac{\varepsilon_0\omega}{2}
+\,\mathrm{Im}\left(\mathbf{E}^{\ast}\cdot\mathbf{B}\right).%
+}
+
+\formula{flux-density}{%
+\mathbf{B} = \mu_0\mathbf{H}%
+}
+
+\formula{physical-field}{%
+\mathbf{E}_{\mathrm{phys}}(\mathbf{r},t)
+= \mathrm{Re}\left[\mathbf{E}(\mathbf{r})\,e^{-i\omega t}\right].%
+}
+
+\formula{frequency}{%
+\omega=2\pi f=\frac{2\pi c}{\lambda_0}.%
+}
+
+\formula{components}{%
+\mathbf{E}^{\ast}\cdot\mathbf{B}
+= E_x^{\ast}B_x + E_y^{\ast}B_y + E_z^{\ast}B_z%
+}
+
+\formula{squared-field}{%
+\lvert\mathbf{E}\rvert^2
+= \lvert E_x\rvert^2 + \lvert E_y\rvert^2 + \lvert E_z\rvert^2%
+}
+
+\formula{cycle-average}{%
+\left\langle\lvert\mathbf{E}_{\mathrm{phys}}\rvert^2\right\rangle_t
+= \frac{1}{2}\lvert\mathbf{E}\rvert^2%
+}
+
+\formula{plane-wave}{%
+\begin{gathered}
+\mathbf{E}=\frac{E_0}{\sqrt{2}}\left(\hat{\mathbf{x}}+ih\,\hat{\mathbf{y}}\right) \\[7pt]
+\mathbf{B}=\frac{\hat{\mathbf{z}}\times\mathbf{E}}{c}
+=-\frac{ih}{c}\mathbf{E}.
+\end{gathered}%
+}
+
+\formula{reference}{%
+\begin{gathered}
+C_{\mathrm{pw}}=h\,\frac{\pi\varepsilon_0 E_0^2}{\lambda_0} \\[7pt]
+\lvert C_{\mathrm{ref}}\rvert=\frac{\pi\varepsilon_0 E_0^2}{\lambda_0}.
+\end{gathered}%
+}
+
+\formula{amplitude}{%
+E_0 = \sqrt{\lvert E_x\rvert^2+\lvert E_y\rvert^2+\lvert E_z\rvert^2}.%
+}
+
+\formula{polarisation}{%
+\begin{gathered}
+\mathbf{p}_h=\frac{\hat{\mathbf{z}}+ih\,(\hat{\mathbf{n}}\times\hat{\mathbf{z}})}{\sqrt{2}} \\[7pt]
+k=\frac{2\pi}{\lambda_0}.
+\end{gathered}%
+}
+
+\formula{wave-fields}{%
+\begin{gathered}
+\mathbf{E}_h(\mathbf{r})=E_0\mathbf{p}_h e^{ik\hat{\mathbf{n}}\cdot\mathbf{r}} \\[7pt]
+\mathbf{B}_h(\mathbf{r})=\frac{\hat{\mathbf{n}}\times\mathbf{E}_h(\mathbf{r})}{c}.
+\end{gathered}%
+}
+
+\formula{interference}{%
+\begin{aligned}
+\frac{C(x,y)}{\lvert C_{\mathrm{ref}}\rvert}
+&= \cos\!\left[k(x-y)\right]-\cos\!\left[k(x+y)\right] \\[4pt]
+&= 2\sin(kx)\sin(ky).
+\end{aligned}%
+}
+
+\formula{field-check}{%
+\frac{\lvert\mathbf{E}\rvert^2}{E_0^2}
+=2+4\cos(kx)\cos(ky)+4\cos^2(ky).%
+}
+
+\formula{volume-average}{%
+\langle C\rangle_V = \frac{\displaystyle\sum_{i=1}^{N} C_i V_i}
+{\displaystyle\sum_{i=1}^{N} V_i}.%
+}
+
+\formula{displacement}{%
+\mathbf{D} = \varepsilon_0\mathbf{E}.%
+}
+\end{document}

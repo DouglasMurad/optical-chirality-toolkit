@@ -1,30 +1,48 @@
 # Equations and assumptions
 
-[Back to the toolkit](../README.md)
+[Back to the toolkit](../README.md) · [LaTeX source](equations.tex)
 
 ## Time convention
 
 The demo and the `density` function use $e^{-i\omega t}$ by default. For a monochromatic wave, the physical electric field is
 
-$$
-\mathbf{E}_{\mathrm{phys}}(\mathbf{r},t)
-= \mathrm{Re}\left[\mathbf{E}(\mathbf{r})\,e^{-i\omega t}\right].
-$$
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="equations/physical-field-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="equations/physical-field.svg">
+    <img alt="E_phys(r, t) = Re[E(r) exp(−iωt)]" src="equations/physical-field.svg">
+  </picture>
+</p>
 
 For peak phasors in vacuum, the time-averaged optical chirality density is
 
-$$
-C=-\frac{\varepsilon_0\omega}{2}
-\,\mathrm{Im}\left(\mathbf{E}^{\ast}\cdot\mathbf{B}\right),
-\qquad \omega=2\pi f=\frac{2\pi c}{\lambda_0}.
-$$
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="equations/chirality-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="equations/chirality.svg">
+    <img alt="C = −(ε₀ω/2) Im(E* · B)" src="equations/chirality.svg">
+  </picture>
+</p>
+
+The angular frequency $\omega$ is related to the frequency $f$ and vacuum wavelength $\lambda_0$ by
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="equations/frequency-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="equations/frequency.svg">
+    <img alt="ω = 2πf = 2πc/λ₀" src="equations/frequency.svg">
+  </picture>
+</p>
 
 The star denotes complex conjugation. The calculation includes all three Cartesian components.
 
-$$
-\mathbf{E}^{\ast}\cdot\mathbf{B}
-= E_x^{\ast}B_x + E_y^{\ast}B_y + E_z^{\ast}B_z
-$$
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="equations/components-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="equations/components.svg">
+    <img alt="E* · B = Eₓ*Bₓ + Eᵧ*Bᵧ + E_z*B_z" src="equations/components.svg">
+  </picture>
+</p>
 
 Supply $\mathbf{E}$ in V/m and $\mathbf{B}$ in tesla. The toolkit takes the vacuum wavelength $\lambda_0$ in nm and returns $C$ in $\mathrm{J/m^4}$.
 
@@ -38,57 +56,81 @@ The demo makes this conversion when you choose `--time plus`. For a CSV import, 
 
 The right panel of the [example figure](../README.md) shows the squared norm of the peak phasor.
 
-$$
-\lvert\mathbf{E}\rvert^2
-= \lvert E_x\rvert^2 + \lvert E_y\rvert^2 + \lvert E_z\rvert^2
-$$
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="equations/squared-field-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="equations/squared-field.svg">
+    <img alt="|E|² = |Eₓ|² + |Eᵧ|² + |E_z|²" src="equations/squared-field.svg">
+  </picture>
+</p>
 
 The time average of the squared physical field over one cycle is half this value.
 
-$$
-\left\langle\lvert\mathbf{E}_{\mathrm{phys}}\rvert^2\right\rangle_t
-= \frac{1}{2}\lvert\mathbf{E}\rvert^2
-$$
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="equations/cycle-average-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="equations/cycle-average.svg">
+    <img alt="The cycle average of |E_phys|² is |E|²/2." src="equations/cycle-average.svg">
+  </picture>
+</p>
 
 ## Plane-wave reference
 
-Consider a circularly polarised wave travelling along $+z$ with time dependence $e^{-i\omega t}$. The parameter $h=\pm1$ selects one of the two helicities.
+Consider a circularly polarised wave travelling along $+z$ with time dependence $e^{-i\omega t}$. The helicity parameter $h$ takes the value $+1$ or $-1$.
 
-$$
-\mathbf{E}=\frac{E_0}{\sqrt{2}}\left(\hat{\mathbf{x}}+ih\,\hat{\mathbf{y}}\right),
-\qquad
-\mathbf{B}=\frac{\hat{\mathbf{z}}\times\mathbf{E}}{c}
-=-\frac{ih}{c}\mathbf{E}.
-$$
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="equations/plane-wave-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="equations/plane-wave.svg">
+    <img alt="E = E₀(x̂ + ihŷ)/√2. B = ẑ × E/c = −ihE/c." src="equations/plane-wave.svg">
+  </picture>
+</p>
 
 Substitution gives the signed chirality density and the reference magnitude.
 
-$$
-C_{\mathrm{pw}}=h\,\frac{\pi\varepsilon_0 E_0^2}{\lambda_0},
-\qquad
-\lvert C_{\mathrm{ref}}\rvert=\frac{\pi\varepsilon_0 E_0^2}{\lambda_0}.
-$$
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="equations/reference-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="equations/reference.svg">
+    <img alt="C_pw = hπε₀E₀²/λ₀. |C_ref| = πε₀E₀²/λ₀." src="equations/reference.svg">
+  </picture>
+</p>
 
-Here $E_0=\sqrt{\lvert E_x\rvert^2+\lvert E_y\rvert^2+\lvert E_z\rvert^2}$ is the norm of the peak electric field phasor. Using the amplitude of just one transverse component for this wave would halve the denominator and double the normalised result.
+The amplitude $E_0$ is the norm of the peak electric field phasor.
 
-At $E_0=1\,\mathrm{V/m}$ and $\lambda_0=600\,\mathrm{nm}$, the reference magnitude is approximately $4.636\times10^{-5}\,\mathrm{J/m^4}$. The `--amplitude` option sets this reference amplitude. It leaves the simulated fields unchanged.
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="equations/amplitude-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="equations/amplitude.svg">
+    <img alt="E₀ = √(|Eₓ|² + |Eᵧ|² + |E_z|²)" src="equations/amplitude.svg">
+  </picture>
+</p>
+
+Using the amplitude of just one transverse component for this wave would halve the denominator and double the normalised result.
+
+For a reference amplitude of $1\,\mathrm{V/m}$ at $600\,\mathrm{nm}$, the reference magnitude is approximately $4.636\times10^{-5}\,\mathrm{J/m^4}$. The `--amplitude` option sets this reference amplitude. It leaves the simulated fields unchanged.
 
 ## Four-wave benchmark
 
-The demo superposes four coherent plane waves. Each has $E_0=1\,\mathrm{V/m}$ and the same initial phase. For propagation along a unit vector $\hat{\mathbf{n}}$ in the $xy$ plane, the polarisation vector and wavenumber are
+The demo superposes four coherent plane waves. All four have the same initial phase and a phasor amplitude of $1\,\mathrm{V/m}$. For propagation along a unit vector $\hat{\mathbf{n}}$ in the $xy$ plane, the polarisation vector and wavenumber are
 
-$$
-\mathbf{p}_h=\frac{\hat{\mathbf{z}}+ih\,(\hat{\mathbf{n}}\times\hat{\mathbf{z}})}{\sqrt{2}},
-\qquad k=\frac{2\pi}{\lambda_0}.
-$$
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="equations/polarisation-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="equations/polarisation.svg">
+    <img alt="p_h = (ẑ + ih(n̂ × ẑ))/√2. k = 2π/λ₀." src="equations/polarisation.svg">
+  </picture>
+</p>
 
 For each row below, calculate the fields before summing over the four waves.
 
-$$
-\mathbf{E}_h(\mathbf{r})=E_0\mathbf{p}_h e^{ik\hat{\mathbf{n}}\cdot\mathbf{r}},
-\qquad
-\mathbf{B}_h(\mathbf{r})=\frac{\hat{\mathbf{n}}\times\mathbf{E}_h(\mathbf{r})}{c}.
-$$
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="equations/wave-fields-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="equations/wave-fields.svg">
+    <img alt="E_h(r) = E₀ p_h exp(ik n̂ · r). B_h(r) = n̂ × E_h(r)/c." src="equations/wave-fields.svg">
+  </picture>
+</p>
 
 | Direction | h |
 | --- | ---: |
@@ -99,22 +141,25 @@ $$
 
 When the waves have opposite helicities, their paired cross terms cancel in the imaginary part of $\mathbf{E}^{\ast}\cdot\mathbf{B}$. Taking one constituent wave as the reference gives
 
-$$
-\begin{aligned}
-\frac{C(x,y)}{\lvert C_{\mathrm{ref}}\rvert}
-&= \cos\!\left[k(x-y)\right]-\cos\!\left[k(x+y)\right] \\
-&= 2\sin(kx)\sin(ky).
-\end{aligned}
-$$
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="equations/interference-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="equations/interference.svg">
+    <img alt="C(x,y)/|C_ref| = cos[k(x − y)] − cos[k(x + y)] = 2 sin(kx) sin(ky)." src="equations/interference.svg">
+  </picture>
+</p>
 
 Use the same unit of length for $x$, $y$ and $\lambda_0$. The chirality map spans two wavelengths along each axis and has a spatial mean of zero by symmetry. Its extrema of $\pm 2$ compare the field with one constituent wave. The local energy density can differ from that of the reference.
 
 The same superposition gives an independent check on the second map.
 
-$$
-\frac{\lvert\mathbf{E}\rvert^2}{E_0^2}
-=2+4\cos(kx)\cos(ky)+4\cos^2(ky).
-$$
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="equations/field-check-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="equations/field-check.svg">
+    <img alt="|E|²/E₀² = 2 + 4 cos(kx) cos(ky) + 4 cos²(ky)." src="equations/field-check.svg">
+  </picture>
+</p>
 
 At the origin, the sine factors vanish and both cosines equal one. This explains why the centre has zero chirality and the maximum squared field magnitude.
 
@@ -139,10 +184,13 @@ The toolkit first interpolates the signed values linearly, then takes the absolu
 
 For cell values $C_i$ and positive cell volumes $V_i$, the volume average is
 
-$$
-\langle C\rangle_V = \frac{\displaystyle\sum_{i=1}^{N} C_i V_i}
-{\displaystyle\sum_{i=1}^{N} V_i}.
-$$
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="equations/volume-average-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="equations/volume-average.svg">
+    <img alt="Volume average of C = sum of CᵢVᵢ divided by the sum of Vᵢ, from i = 1 to N." src="equations/volume-average.svg">
+  </picture>
+</p>
 
 The Python function `volume_average` expects arrays of the same shape.
 
@@ -156,7 +204,17 @@ For finite element data, use the appropriate volume integration weights. A singl
 
 ## Scope
 
-The toolkit uses the vacuum relation $\mathbf{D}=\varepsilon_0\mathbf{E}$. It applies the same formula to every sample, including any points inside materials. For data that cross an interface, identify the vacuum points before interpreting the map. Dispersive or absorbing media can require a different expression for chirality density. Changing the reference spectrum only rescales the result.
+The toolkit uses the vacuum relation between electric displacement and electric field.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="equations/displacement-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="equations/displacement.svg">
+    <img alt="D = ε₀E in vacuum" src="equations/displacement.svg">
+  </picture>
+</p>
+
+It applies the same formula to every sample, including any points inside materials. For data that cross an interface, identify the vacuum points before interpreting the map. Dispersive or absorbing media can require a different expression for chirality density. Changing the reference spectrum only rescales the result.
 
 ## Further reading
 

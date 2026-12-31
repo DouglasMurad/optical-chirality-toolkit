@@ -4,16 +4,19 @@ The electric field can be strongest where optical chirality is zero. This Python
 
 ![At the centre, the chirality map on the left is white (zero) and the squared field map on the right is yellow (maximum).](docs/maps.png)
 
-In this example, four plane waves interfere in vacuum at a wavelength of 600 nm. At the centre, $\lvert\mathbf{E}\rvert^2$ reaches its maximum of $10\,\mathrm{V^2/m^2}$, yet $C=0$. The normalised chirality reaches $+2$ at $(0.15, 0.15)\,\mathrm{\mu m}$ and $-2$ at $(-0.15, 0.15)\,\mathrm{\mu m}$.
+In this example, four plane waves interfere in vacuum at a wavelength of 600 nm. At the centre, $\lvert\mathbf{E}\rvert^2$ reaches its maximum of $10\,\mathrm{V^2/m^2}$, yet the chirality density is zero. The normalised chirality reaches $+2$ at $(0.15, 0.15)\,\mathrm{\mu m}$ and $-2$ at $(-0.15, 0.15)\,\mathrm{\mu m}$.
 
 ## Reading the maps
 
 The left panel shows $C/\lvert C_{\mathrm{ref}}\rvert$. For peak phasors with time dependence $e^{-i\omega t}$, the density is
 
-$$
-C = -\frac{\varepsilon_0\omega}{2}
-\,\mathrm{Im}\left(\mathbf{E}^{\ast}\cdot\mathbf{B}\right).
-$$
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/equations/chirality-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="docs/equations/chirality.svg">
+    <img alt="C = −(ε₀ω/2) Im(E* · B)" src="docs/equations/chirality.svg">
+  </picture>
+</p>
 
 By default, the demo uses one of the four circularly polarised waves as the reference. Dividing by $\lvert C_{\mathrm{ref}}\rvert$ preserves the sign of $C$. The right panel shows the squared magnitude of the electric field phasor, $\lvert\mathbf{E}\rvert^2$.
 
@@ -55,7 +58,16 @@ The toolkit reads CSV files and cannot open COMSOL models directly. To use your 
 x_um,y_um,Ex_re,Ex_im,Ey_re,Ey_im,Ez_re,Ez_im,Bx_re,Bx_im,By_re,By_im,Bz_re,Bz_im
 ```
 
-* **Fields.** Supply peak phasors for $\mathbf{E}$ in V/m and $\mathbf{B}$ in tesla at the same points. Magnitudes alone omit the relative phase. If the export gives $\mathbf{H}$ in vacuum, use $\mathbf{B}=\mu_0\mathbf{H}$.
+Supply peak phasors for $\mathbf{E}$ in V/m and $\mathbf{B}$ in tesla at the same points. Magnitudes alone omit the relative phase. For samples in vacuum, convert magnetic field strength $\mathbf{H}$ to flux density using
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/equations/flux-density-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="docs/equations/flux-density.svg">
+    <img alt="B = μ₀H in vacuum" src="docs/equations/flux-density.svg">
+  </picture>
+</p>
+
 * **Grid.** Include every coordinate pair exactly once, in any order. Use a complete rectangular grid with at least two distinct coordinates per axis, in µm.
 * **Wavelength.** Give the vacuum wavelength in nm using `--wavelength-nm`.
 * **Reference.** Set `--amplitude` to the norm of the reference wave’s peak electric field phasor in V/m. Alternatively, supply a [reference spectrum](docs/theory.md#reference-spectrum) with `--table`. This choice affects only the normalisation.
