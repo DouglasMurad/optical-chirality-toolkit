@@ -1,0 +1,12 @@
+# Only reviewed files belong in this repository.
+*
+!*/
+!/.gitignore
+!/.gitattributes
+!/README.md
+!/chirality.py
+!/requirements.txt
+!/docs/maps.png
+!/docs/theory.md
+!/tests/test_chirality.py
+!/.github/workflows/tests.yml
