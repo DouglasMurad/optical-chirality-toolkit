@@ -12,7 +12,7 @@ The left panel shows $C/\lvert C_{\mathrm{ref}}\rvert$. For peak phasors with ti
 
 $$
 C = -\frac{\varepsilon_0\omega}{2}
-\,\operatorname{Im}\!\left(\mathbf{E}^{*}\cdot\mathbf{B}\right).
+\,\mathrm{Im}\left(\mathbf{E}^{*}\cdot\mathbf{B}\right).
 $$
 
 By default, the demo uses one of the four circularly polarised waves as the reference. Dividing by $\lvert C_{\mathrm{ref}}\rvert$ preserves the sign of $C$. The right panel shows the squared magnitude of the electric field phasor, $\lvert\mathbf{E}\rvert^2$.

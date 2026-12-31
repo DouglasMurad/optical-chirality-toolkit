@@ -8,14 +8,14 @@ The demo and the `density` function use $e^{-i\omega t}$ by default. For a monoc
 
 $$
 \mathbf{E}_{\mathrm{phys}}(\mathbf{r},t)
-= \operatorname{Re}\!\left[\mathbf{E}(\mathbf{r})\,e^{-i\omega t}\right].
+= \mathrm{Re}\left[\mathbf{E}(\mathbf{r})\,e^{-i\omega t}\right].
 $$
 
 For peak phasors in vacuum, the time-averaged optical chirality density is
 
 $$
 C=-\frac{\varepsilon_0\omega}{2}
-\,\operatorname{Im}\!\left(\mathbf{E}^{*}\cdot\mathbf{B}\right),
+\,\mathrm{Im}\left(\mathbf{E}^{*}\cdot\mathbf{B}\right),
 \qquad \omega=2\pi f=\frac{2\pi c}{\lambda_0}.
 $$
 
